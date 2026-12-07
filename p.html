@@ -96,7 +96,7 @@ function page(i){
   $('app').innerHTML = `
     <div class="hero" style="--h1:${h1};--h2:${h2}">
       <div class="ph"><span>${esc(ini)}</span></div>
-      <img alt="${esc(nm)}" src="${i.img ? `https://casaspedro.vteximg.com.br/arquivos/ids/${i.img}-800-800/${i.s}.png` : `fotos/${i.s}.jpg`}" onerror="this.remove()">
+      <img alt="${esc(nm)}" src="${i.foto ? esc(i.foto) : i.img ? `https://casaspedro.vteximg.com.br/arquivos/ids/${i.img}-800-800/${i.s}.png` : `fotos/${i.s}.jpg`}" onerror="this.remove()">
     </div>
     <section class="head">
       <div class="cat">${esc(i.cat || 'Produto')}${i.sub ? ' · ' + esc(i.sub) : ''}</div>
@@ -110,7 +110,7 @@ function page(i){
       <a class="wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
       <button class="cp" type="button" id="cpl">Copiar link</button>
     </div>
-    <footer>Cód. ${i.s} · Informações fornecidas pela Casas Pedro.<br>Imagem meramente ilustrativa.</footer>`;
+    <footer>Cód. ${i.s} · Informações fornecidas pela Casas Pedro.<br>Imagem meramente ilustrativa.${i.cred ? `<br>${esc(i.cred)}` : ''}</footer>`;
   $('cpl').onclick = async () => { try { await navigator.clipboard.writeText(location.href); $('cpl').textContent = 'Link copiado'; } catch { $('cpl').textContent = 'Não foi possível copiar'; } };
 }
 function fail(t){ $('app').innerHTML = `<div class="msg"><h1>${t}</h1><p>Confira o QR Code da etiqueta ou fale com um atendente da loja.</p></div>`; }
